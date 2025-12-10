@@ -1,0 +1,156 @@
+
+# Python basic programming 
+
+print("="*60)
+print("PYTHON OPERATORS - INTERVIEW PRACTICE".center(60))
+print("="*60)
+
+# 1. Arithmetic Operators (+, -, *, /, %, //, **)
+print("\n1. Arithmetic Operations")
+a = float(input("Enter first number: "))
+b = float(input("Enter second number: "))
+print(f"{a} + {b} = {a+b}")
+print(f"{a} - {b} = {a-b}")
+print(f"{a} * {b} = {a*b}")
+print(f"{a} / {b} = {a/b:.2f}" if b != 0 else "Division by zero!")
+print(f"{a} % {b} = {a%b}" if b != 0 else "Modulo by zero!")
+print(f"{a} // {b} = {a//b}" if b != 0 else "Floor division by zero!")
+print(f"{a} ** {b} = {a**b}")
+
+# 2. Relational Operators (>, <, >=, <=, ==, !=)
+print("\n2. Relational Operators Comparison")
+x = float(input("Enter first number: "))
+y = float(input("Enter second number: "))
+print(f"{x} > {y}  → {x > y}")
+print(f"{x} < {y}  → {x < y}")
+print(f"{x} >= {y} → {x >= y}")
+print(f"{x} <= {y} → {x <= y}")
+print(f"{x} == {y} → {x == y}")
+print(f"{x} != {y} → {x != y}")
+
+# 3. Voting Eligibility using Logical Operators
+print("\n3. Voting Eligibility Check (Age >= 18)")
+age = int(input("Enter your age: "))
+if age >= 18:
+    print("You are eligible to vote!")
+else:
+    print("You are NOT eligible to vote yet.")
+
+# Bonus: using logical operators explicitly
+is_eligible = age >= 18 and age < 120  # reasonable upper limit
+print(f"Eligible (with logical and): {is_eligible}")
+
+# 4. Swap two numbers (3 methods)
+print("\n4. Swapping Two Numbers")
+p, q = 10, 20
+print(f"Before swap: p = {p}, q = {q}")
+
+# Method 1: Using temporary variable
+temp = p
+p = q
+q = temp
+print(f"After temp method: p = {p}, q = {q}")
+
+# Method 2: Using arithmetic (+= and -=)
+p += q
+q = p - q
+p -= q
+print(f"After += method: p = {p}, q = {q}")
+
+# Method 3: Using XOR (^=) - works only for integers
+p ^= q
+q ^= p
+p ^= q
+print(f"After XOR method: p = {p}, q = {q}")
+
+# Method 4: Pythonic way (most common in interviews)
+p, q = q, p
+print(f"After Pythonic swap: p = {p}, q = {q}")
+
+# 5. Even or Odd using Bitwise &
+print("\n5. Even/Odd Check using Bitwise &")
+num = int(input("Enter a number: "))
+if num & 1 == 0:
+    print(f"{num} is Even")
+else:
+    print(f"{num} is Odd")
+
+# 6. Membership Operators (in / not in)
+print("\n6. Membership Operators (in / not in)")
+my_list = [10, 20, 30, 40, 50]
+val = int(input("Enter a number to search: "))
+if val in my_list:
+    print(f"{val} is present in the list")
+else:
+    print(f"{val} is NOT present in the list")
+
+if val not in my_list:
+    print(f"{val} is not in the list (using not in)")
+
+# 7. Identity Operators (is / is not)
+print("\n7. Identity Operators (is / is not)")
+list1 = [1, 2, 3]
+list2 = [1, 2, 3]
+list3 = list1
+
+print(f"list1 == list2 → {list1 == list2}")   # value comparison
+print(f"list1 is list2 → {list1 is list2}")   # False - different objects
+print(f"list1 is list3 → {list1 is list3}")   # True - same object
+
+a = 256
+b = 256
+print(f"\na=256, b=256 → a is b: {a is b}")   # True (integer caching -5 to 256)
+
+# 8. String Comparison using Relational Operators
+print("\n8. String Comparison (Lexicographical)")
+str1 = input("Enter first string: ")
+str2 = input("Enter second string: ")
+print(f'"{str1}" < "{str2}"  → {str1 < str2}')
+print(f'"{str1}" > "{str2}"  → {str1 > str2}')
+print(f'"{str1}" == "{str2}" → {str1 == str2}')
+
+# Example given in question
+print('\nExample: "apple" < "banana" →', "apple" < "banana")  # True
+
+# 9. Increment using different assignment operators
+print("\n9. Assignment Operators Demo")
+n = 10")
+n = 10
+print(f"Original: {n}")
+
+n += 5
+print(f"After += 5 : {n}")
+
+n -= 3
+print(f"After -= 3 : {n}")
+
+n *= 2
+print(f"After *= 2 : {n}")
+
+n /= 4
+print(f"After /= 4 : {n:.2f}")
+
+n //= 2
+print(f"After //= 2 : {n}")
+
+n %= 3
+print(f"After %= 3 : {n}")
+
+n **= 3
+print(f"After **= 3 : {n}")
+
+# 10. Check if number is between 10 and 50 using chained comparison
+print("\n10. Check if number is between 10 and 50")
+number = float(input("Enter a number: "))
+if 10 < number < 50:
+    print(f"{number} is between 10 and 50")
+else:
+    print(f"{number} is NOT between 10 and 50")
+
+# Using logical and (alternative way)
+if number > 10 and number < 50:
+    print("Confirmed with 'and' operator too!")
+
+print("\n" + "="*60)
+print("All 10 Operator Questions Completed!".center(60))
+print("="*60)
